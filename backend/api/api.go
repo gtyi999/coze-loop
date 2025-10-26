@@ -78,6 +78,7 @@ func Init(
 		return nil, err
 	}
 
+	// Register custom JS converters
 	dataHandler, err := apis.InitDataHandler(ctx, idgen, db, cmdable, configFactory, mqFactory,
 		objectStorage, batchObjectStorage, auditClient,
 		loauth.NewLocalAuthService(foundationHandler.AuthService),
@@ -88,10 +89,10 @@ func Init(
 	}
 
 	evaluationHandler, err := apis.InitEvaluationHandler(
-		ctx, idgen, db, ckDB, cmdable, configFactory, mqFactory,
+		ctx, idgen, db, ckDB, cmdable, configFactory, mqFactory, // common
 		lodataset.NewLocalDatasetService(dataHandler.IDatasetApplication, validator.KiteXValidatorMW),
-		lomanage.NewLocalPromptManageService(promptHandler.PromptManageService),
-		loexecute.NewLocalPromptExecuteService(promptHandler.PromptExecuteService),
+		lomanage.NewLocalPromptManageService(promptHandler.PromptManageService), // prompt
+		loexecute.NewLocalPromptExecuteService(promptHandler.PromptExecuteService), // prompt
 		loauth.NewLocalAuthService(foundationHandler.AuthService),
 		meter,
 		auditClient,
